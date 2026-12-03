@@ -288,6 +288,17 @@ if "current_plan" in st.session_state:
         if st.button("✨ Refine Plan Instantly", use_container_width=True) and followup:
             with st.spinner("Updating your plan..."):
                 refine_prompt = (
+                                        f"Here is the user's current plan:\n{st.session_state['current_plan']}\n\n"
+                    f"User's request: {followup}\n"
+                    f"Keep the budget strictly under PKR {st.session_state['budget']} for {st.session_state['city']}."
+                )
+                try:
+                    updated_text = call_gemini(refine_prompt)
+                    st.session_state["current_plan"] = updated_text
+                    st.rerun()
+                except Exception as e:
+                    st.error(f"Could not update right now: {e}")
+
                     f"Here is the user's current plan:\n{st.session_state['current_plan']}\n\n"
                     f"User's request: {followup}\n"
                     f"Keep the budget strictly under PKR {st.session_state['budget']} for {st.session_state['city']}."
