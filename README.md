@@ -10,7 +10,7 @@ An AI-powered household nutrition and grocery budgeting agent built for the **De
 Rising food inflation in Pakistan makes it challenging for households to plan balanced, nutritious weekly meals while staying within a strict weekly grocery (*Rashan*) budget.
 
 ## 💡 Solution
-**Smart Rashan & Meal Budget Agent** acts as a localized AI household planner that generates:
+**Nivala AI** acts as a localized AI household planner that generates:
 * **City-Aware PKR Budgeting:** Tailors itemized grocery lists and estimated market prices for major Pakistani cities (Rawalpindi/Islamabad/Taxila, Lahore, Karachi, Peshawar, Faisalabad, Multan, Quetta).
 * **7-Day Desi Meal Plan:** Balanced Breakfast, Lunch, and Dinner schedules customized to family size and dietary preferences.
 * **Interactive Refinement & Urdu Support:** Users can ask the agent to swap dishes, reduce costs further, or translate the grocery list into Urdu in real time.
