@@ -4,7 +4,7 @@ from google.genai import types
 
 st.set_page_config(page_title="Smart Rashan & Meal Agent", page_icon="🛒", layout="centered")
 
-st.title("🛒 Smart Rashan & Meal Budget Agent")
+st.title("🛒Nivala AI")
 st.caption("AI-powered Pakistani household meal planner & inflation-smart grocery agent")
 
 api_key = st.secrets.get("GEMINI_API_KEY")
