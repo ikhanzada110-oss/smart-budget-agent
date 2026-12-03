@@ -2,7 +2,7 @@
 
 An AI-powered household nutrition and grocery budgeting agent built for the **DevFest Pakistan 2026 #AgentsOfChange Buildathon** (GDG Live Pakistan).
 
-🔗 **Live App:** [https://streamlit.app](https://streamlit.app)
+🔗 **Live App:** [https://NivalaAIstreamlit.app](https://NivalaAIstreamlit.app)
 
 ---
 
