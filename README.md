@@ -1,4 +1,4 @@
-# 🛒 Smart Rashan & Meal Budget Agent
+# 🛒 Nivala AI
 
 An AI-powered household nutrition and grocery budgeting agent built for the **DevFest Pakistan 2026 #AgentsOfChange Buildathon** (GDG Live Pakistan).
 
