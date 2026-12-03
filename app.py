@@ -78,7 +78,6 @@ div[data-testid="stMetric"] {
 </div>
 """, unsafe_allow_html=True)
 
-
 api_key = st.secrets.get("GEMINI_API_KEY")
 if not api_key:
     st.error("API Key missing! Please add GEMINI_API_KEY in Streamlit Secrets.")
@@ -90,7 +89,7 @@ SYSTEM_PROMPT = """
 You are Nivala AI, an elite Pakistani household nutritionist and smart Rashan budget strategist.
 Given the user's city, weekly budget in PKR, number of family members, and preferences:
 1. Create a practical, culturally authentic 7-day Pakistani meal plan (Breakfast, Lunch, Dinner) organized cleanly by day.
-2. Provide an itemized grocery ('Rashan') table with realistic current market prices in PKR for their specific city.
+2. Provide an itemized grocery ('Rashan') table with realistic current market prices in PKR for their specific city/town.
 3. Ensure the total estimated cost stays strictly at or below the user's weekly budget, clearly showing Total Cost vs Remaining Savings.
 4. End with 3 sharp, practical money-saving tips tailored to their household.
 Format cleanly with crisp Markdown headings, a structured cost table, and bullet points.
@@ -111,12 +110,33 @@ def call_gemini(prompt_text):
             last_error = e
     raise last_error
 
+CITIES = [
+    "Taxila / Wah Cantt",
+    "Rawalpindi / Islamabad",
+    "Haripur",
+    "KTS (Khalabat Township)",
+    "Abbottabad",
+    "Mansehra",
+    "Swat",
+    "Attock",
+    "Kamra",
+    "Hazro",
+    "Swabi",
+    "Charsadda",
+    "Peshawar",
+    "Lahore",
+    "Karachi",
+    "Faisalabad",
+    "Multan",
+    "Quetta"
+]
+
 with st.container(border=True):
     st.markdown("#### 🎯 Set Your Weekly Targets")
     with st.form("budget_form", border=False):
         col1, col2 = st.columns(2)
         with col1:
-            city = st.selectbox("📍 City / Region", ["Rawalpindi / Islamabad / Taxila", "Lahore", "Karachi", "Peshawar", "Faisalabad", "Multan", "Quetta"])
+            city = st.selectbox("📍 City / Town", CITIES)
         with col2:
             budget = st.number_input("💰 Weekly Budget (PKR)", min_value=1000, max_value=200000, value=7000, step=500)
         col3, col4 = st.columns(2)
@@ -141,7 +161,7 @@ if submitted:
 if "current_plan" in st.session_state:
     st.markdown("<br>", unsafe_allow_html=True)
     m1, m2, m3 = st.columns(3)
-    m1.metric("📍 Market", st.session_state["city"].split("/")[0].strip())
+    m1.metric("📍 Market", st.session_state["city"].split("/")[0].split("(")[0].strip())
     m2.metric("💰 Budget Cap", f"PKR {st.session_state['budget']:,}")
     m3.metric("👥 Family", f"{st.session_state['members']} Members")
     with st.container(border=True):
