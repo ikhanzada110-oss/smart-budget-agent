@@ -2,10 +2,10 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-st.set_page_config(page_title="Smart Rashan & Meal Agent", page_icon="🛒", layout="centered")
+st.set_page_config(page_title="Nivala AI", page_icon="🛒", layout="centered")
 
-st.title("🛒Nivala AI")
-st.caption("AI-powered Pakistani household meal planner & inflation-smart grocery agent")
+st.title("🛒 Nivala AI")
+st.caption("Smart Pakistani meal planner & inflation-smart Rashan budget agent")
 
 api_key = st.secrets.get("GEMINI_API_KEY")
 if not api_key:
