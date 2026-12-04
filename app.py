@@ -2,7 +2,22 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-st.set_page_config(page_title="Nivala AI — Smart Rashan & Meal Studio", page_icon="✨", layout="centered")
+st.set_page_config(page_title="Nivala AI — Smart Rashan & Meal Studio", page_icon="✨", layout="centered")from splash_login import render_pro_entry
+
+# Stop loading the main form until splash & login complete
+if not render_pro_entry():
+    st.stop()
+
+# Optional: Pro top bar showing logged-in user + Logout button
+top_l, top_r = st.columns([4, 1])
+with top_l:
+    st.caption(f"👋 Welcome back, **{st.session_state.user_name}** | Market: **{st.session_state.get('default_city', 'Taxila')}**")
+with top_r:
+    if st.button("Logout", use_container_width=True):
+        st.session_state.authenticated = False
+        st.session_state.splash_done = False
+        st.rerun()
+
 
 st.markdown("""
 <style>
