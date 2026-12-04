@@ -2,7 +2,8 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-st.set_page_config(page_title="Nivala AI — Smart Rashan & Meal Studio", page_icon="✨", layout="centered")from splash_login import render_pro_entry
+st.set_page_config(page_title="Nivala AI — Smart Rashan & Meal Studio", page_icon="✨", layout="centered") 
+from splash_login import render_pro_entry
 
 # Stop loading the main form until splash & login complete
 if not render_pro_entry():
